@@ -13,3 +13,25 @@ If the total initial catheter number is greater than the number of catheters in 
 
 ## Library System architecture:
 ![](http://www.sachpazidis.com/wp-content/uploads/2018/10/QACatheterOverloadingLib_system_Architecture.png)
+
+## Howto use the library - A unit test example:
+>  var mockCatheterOverloadingParameters = new Mock<ICatheterOverloadingParameters>();
+>             mockCatheterOverloadingParameters.SetupGet(u => u.OutputPlanName).Returns("outputplan.dcm");
+>             mockCatheterOverloadingParameters.SetupGet(u => u.PatientPlan)
+>                 .Returns(DICOMObject.Read(DicomResources.rtplan));
+>             mockCatheterOverloadingParameters.SetupGet(u => u.VerificationPlan)
+>                 .Returns(DICOMObject.Read(DicomResources.rtplan));
+>             mockCatheterOverloadingParameters.SetupGet(u => u.TpsType)
+>                 .Returns(PlanningSystemType.ONCENTRA_BRACHY);
+>             
+>             IDicomServices dicomServices = new DicomServices();
+>             ICatheterBlocks catheterBlocks = new CatheterBlocks(8);
+>             ICatheterBlockService catheterBlockService = new CatheterBlockService(catheterBlocks);
+
+>             var catheterOverloader =
+>                     CatheterOverloaderFactory.Create(mockCatheterOverloadingParameters.Object, 
+>                                                      dicomServices, 
+>                                                      catheterBlockService);
+
+>             catheterOverloader.RunOverloading();
+>             catheterOverloader.SaveToFile("outputFile.dcm");
