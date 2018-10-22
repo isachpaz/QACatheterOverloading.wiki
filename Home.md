@@ -12,4 +12,4 @@ An initial number of catheters defined by the patient plan, need to be overloade
 If the total initial catheter number is greater than the number of catheters in the QA plan (i.e. 8 catheters), then we need to create and export more than one QA verification plans. For instance, if the total number of the catheters in the patient is 22, then 3 QA verification plans need to be created: QA-1 with catheters from 1 to 8, QA-2 with catheters 9-16, QA-3 with catheters 17-22.
 
 ## Library System architecture:
-
+![](http://www.sachpazidis.com/wp-content/uploads/2018/10/QACatheterOverloadingLib_system_Architecture.png)
